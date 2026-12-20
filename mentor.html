@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ментор тапсырмалары · Математика 11 · 2-тоқсан</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2330;--mut:#667085;--acc:#3b5bdb;--ok:#2b8a3e;--bad:#c92a2a;--warn:#d9480f;--line:#e4e7ec}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:860px;margin:0 auto;padding:12px 16px 60px}
+h1{font-size:1.45rem;margin:.3em 0}h2{font-size:1.25rem;margin:1.4em 0 .4em}
+.mut{color:var(--mut)}.small{font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.tab{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:10px;padding:8px 14px;font:inherit;cursor:pointer}
+.tab.on{background:var(--acc);color:#fff}
+.prog{margin-left:auto;font-size:.9rem;color:var(--mut)}
+.head{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.num{font-weight:700;font-size:1.1rem}
+.tag{font-size:.8rem;background:#eef1f8;color:#3f4a63;border-radius:8px;padding:2px 8px}
+.pts{font-size:.8rem;color:var(--mut);margin-left:auto}
+.q{margin:10px 0}
+.fig{margin:8px 0;text-align:center}
+.fig svg{max-width:100%;height:auto}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.b{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:.93rem;cursor:pointer}
+.b.ans{border-color:var(--ok);color:var(--ok)}
+.b.hint{border-color:#f08c00;color:#c25e00}
+.b.sol{border-color:var(--acc);color:var(--acc)}
+.b:disabled{opacity:.45;cursor:default}
+.box{border-radius:10px;padding:10px 14px;margin-top:10px}
+.box.ans{background:#ebfbee;border:1px solid #b2f2bb}
+.box.hint{background:#fff4e6;border:1px solid #ffd8a8}
+.box.sol{background:#eef2ff;border:1px solid #c5d0fa}
+.box h4{margin:0 0 4px;font-size:.92rem}
+.box ol,.box ul{margin:.3em 0;padding-left:1.3em}
+.self{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap;font-size:.9rem;color:var(--mut)}
+.chip{border:1px solid var(--line);background:#fff;border-radius:20px;padding:5px 12px;cursor:pointer;font:inherit;font-size:.88rem}
+.chip.on.ok{border-color:var(--ok);background:#ebfbee;color:var(--ok)}
+.chip.on.part{border-color:var(--warn);background:#fff4e6;color:var(--warn)}
+.chip.on.bad{border-color:var(--bad);background:#fff5f5;color:var(--bad)}
+details.orig{margin-top:6px;font-size:.9rem;color:var(--mut)}
+.trap{border-left:4px solid var(--warn);padding:4px 10px;background:#fff9f0;margin:8px 0;border-radius:4px}
+table{border-collapse:collapse;margin:6px 0}td,th{border:1px solid var(--line);padding:4px 8px;text-align:center}
+.top-link{font-size:.9rem}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="top-link"><a href="./">← Диагностикалық тест (A–D)</a></p>
+  <h1>Ментор тапсырмалары · 2-тоқсан</h1>
+  <p class="mut">Ментор жіберген тапсырмалар және соларға ұқсас жаттығулар. Алдымен дәптерде өзің шығар, сосын <b>«Жауабы»</b> батырмасымен тексер. Шықпаса, <b>«Кеңес»</b> батырмасын бір-бірлеп аш. Соңында <b>«Шешімі»</b> толық түсіндіреді.</p>
+  <div class="tabs">
+    <button class="tab on" data-sec="check">✅ Тексеру (ментордың 8 тапсырмасы)</button>
+    <button class="tab" data-sec="practice">🏋️ Жаттығу (ұқсас есептер)</button>
+    <span class="prog" id="prog"></span>
+  </div>
+  <div id="list"></div>
+  <div class="card">
+    <h2 style="margin-top:0">Нәтиже</h2>
+    <p class="mut small">Әр есептің астында «Шықты / Жартылай / Қате» деп белгіле. Белгілер браузерде сақталады. Соңында мәтінді көшіріп, Aibek Learn чатына жібер.</p>
+    <div class="btns"><button class="b sol" id="copy">📋 Aibek Learn үшін көшіру</button><button class="b" id="reset">Белгілерді тазалау</button></div>
+  </div>
+</div>
+<script>
+const R = String.raw;
+
+/* ---------- суреттер ---------- */
+const CUBE = `<svg viewBox="0 0 300 230" width="300"><g stroke="#333" fill="none" stroke-width="1.5">
+<path d="M60 200H180V80H60Z"/><path d="M60 80L120 30H240L180 80M240 30V150L180 200"/>
+<path d="M60 200L120 150H240M120 150V30" stroke-dasharray="4 4" stroke="#999"/></g>
+<g font-size="13" fill="#222"><text x="44" y="215">A</text><text x="184" y="215">D</text><text x="246" y="160">C</text><text x="104" y="160">B</text>
+<text x="40" y="82">A₁</text><text x="186" y="96">D₁</text><text x="246" y="30">C₁</text><text x="100" y="26">B₁</text></g>
+<circle cx="144" cy="30" r="4" fill="#c92a2a"/><text x="140" y="20" font-size="13" font-weight="700" fill="#c92a2a">M</text>
+<circle cx="192" cy="190" r="4" fill="#c92a2a"/><text x="198" y="200" font-size="13" font-weight="700" fill="#c92a2a">N</text></svg>`;
+
+const NET = `<svg viewBox="0 0 330 200" width="330"><g stroke="#333" fill="#f8f9ff" stroke-width="1.5">
+<rect x="10" y="20" width="150" height="150"/><rect x="160" y="20" width="150" height="150"/></g>
+<line x1="40" y1="20" x2="280" y2="170" stroke="#c92a2a" stroke-width="2.5"/>
+<g font-size="12" fill="#222"><text x="2" y="14">B₁</text><text x="150" y="14">C₁</text><text x="302" y="14">D₁</text>
+<text x="2" y="186">B</text><text x="152" y="186">C</text><text x="304" y="186">D</text>
+<text x="40" y="100">артқы жақ</text><text x="200" y="100">оң жақ</text></g>
+<circle cx="40" cy="20" r="4" fill="#c92a2a"/><text x="36" y="14" font-size="12" font-weight="700" fill="#c92a2a">M</text>
+<circle cx="280" cy="170" r="4" fill="#c92a2a"/><text x="276" y="190" font-size="12" font-weight="700" fill="#c92a2a">N</text>
+<circle cx="160" cy="95" r="3.5" fill="#3b5bdb"/><text x="166" y="92" font-size="11" fill="#3b5bdb">CC₁ ортасы</text>
+<g font-size="11" fill="#3b5bdb"><text x="80" y="186">4</text><text x="215" y="186">4</text><text x="314" y="100">5</text></g></svg>`;
+
+const FRUSTUM = `<svg viewBox="0 0 280 190" width="280"><g stroke="#333" fill="none" stroke-width="1.5">
+<path d="M30 160H200L250 120"/><path d="M30 160L80 120" stroke-dasharray="4 4" stroke="#999"/><path d="M80 120H250" stroke-dasharray="4 4" stroke="#999"/>
+<path d="M90 50H160L185 30H115Z"/><path d="M30 160L90 50M200 160L160 50M250 120L185 30"/><path d="M80 120L115 30" stroke-dasharray="4 4" stroke="#999"/></g>
+<line x1="140" y1="40" x2="140" y2="140" stroke="#3b5bdb" stroke-dasharray="3 3"/><text x="145" y="100" font-size="12" fill="#3b5bdb">h</text>
+<line x1="125" y1="50" x2="115" y2="160" stroke="#c92a2a"/><text x="96" y="110" font-size="12" fill="#c92a2a">k</text></svg>`;
+
+const CYL = `<svg viewBox="0 0 320 200" width="320"><g stroke="#333" fill="none" stroke-width="1.5">
+<ellipse cx="90" cy="40" rx="70" ry="20"/><path d="M20 40V160M160 40V160"/><path d="M20 160A70 20 0 0 0 160 160"/>
+<path d="M20 160A70 20 0 0 1 160 160" stroke-dasharray="4 4" stroke="#999"/></g>
+<path d="M58 23L130 57V177L58 143Z" fill="rgba(59,91,219,.15)" stroke="#3b5bdb"/>
+<g stroke="#333" fill="none" stroke-width="1.5"><circle cx="250" cy="100" r="60"/></g>
+<line x1="214" y1="52" x2="214" y2="148" stroke="#3b5bdb" stroke-width="2.5"/>
+<line x1="250" y1="100" x2="214" y2="100" stroke="#c92a2a"/><line x1="250" y1="100" x2="214" y2="52" stroke="#2b8a3e"/>
+<circle cx="250" cy="100" r="3" fill="#333"/><text x="254" y="104" font-size="12">O</text>
+<g font-size="12"><text x="226" y="96" fill="#c92a2a">d</text><text x="236" y="70" fill="#2b8a3e">r</text><text x="196" y="80" fill="#3b5bdb">x/2</text></g>
+<text x="210" y="190" font-size="11" fill="#667085">табанның үстінен көрінісі</text></svg>`;
+
+function plot(f, x0, x1, pts, opts={}){
+  const W=340,H=240,pad=24, N=200; const xs=[],ys=[];
+  for(let i=0;i<=N;i++){const x=x0+(x1-x0)*i/N; xs.push(x); ys.push(f(x));}
+  let y0=opts.y0 ?? Math.min(...ys), y1=opts.y1 ?? Math.max(...ys);
+  const X=x=>pad+(x-x0)/(x1-x0)*(W-2*pad), Y=y=>H-pad-(y-y0)/(y1-y0)*(H-2*pad);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="${W}" style="background:#fff;border:1px solid #e4e7ec;border-radius:8px">`;
+  if(y0<0&&y1>0) s+=`<line x1="${pad}" y1="${Y(0)}" x2="${W-pad}" y2="${Y(0)}" stroke="#999"/><text x="${W-pad+4}" y="${Y(0)+4}" font-size="11">x</text>`;
+  if(x0<0&&x1>0) s+=`<line x1="${X(0)}" y1="${pad-10}" x2="${X(0)}" y2="${H-pad}" stroke="#999"/><text x="${X(0)+4}" y="${pad-4}" font-size="11">y</text>`;
+  s+=`<polyline fill="none" stroke="#3b5bdb" stroke-width="2.2" points="${xs.map((x,i)=>X(x).toFixed(1)+','+Y(ys[i]).toFixed(1)).filter((p,i)=>ys[i]>=y0-1e-9&&ys[i]<=y1+1e-9).join(' ')}"/>`;
+  for(const p of pts){s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="4" fill="${p[3]||'#c92a2a'}"/><text x="${X(p[0])+6}" y="${Y(p[1])+(p[4]||-6)}" font-size="11" fill="${p[3]||'#c92a2a'}">${p[2]}</text>`;}
+  return s+`</svg>`;
+}
+const F5 = x=>x**3/3-0.5*x*x-2*x+3;
+const GRAPH5 = plot(F5,-3,3.6,[[-1,25/6,"max (−1; 25/6)"],[2,-1/3,"min (2; −1/3)",,16],[0,3,"(0; 3)","#2b8a3e"],[0.5,23/12,"иілу",'#999',14]],{y0:-3,y1:6});
+const FP5a = x=>x**3-3*x*x-9*x+5;
+const GRAPH5a = plot(FP5a,-3,5,[[-1,10,"max (−1; 10)"],[3,-22,"min (3; −22)",,16],[0,5,"(0; 5)","#2b8a3e"]],{y0:-30,y1:16});
+const FP5b = x=>-(x**3)/3+2*x*x-3*x+1;
+const GRAPH5b = plot(FP5b,-1,4.6,[[1,-1/3,"min (1; −1/3)",,16],[3,1,"max (3; 1)"],[0,1,"(0; 1)","#2b8a3e"]],{y0:-3,y1:4});
+const FP9 = t=>t**3-9*t*t+24*t+1;
+const GRAPH9 = plot(FP9,0,5,[[0,1,"min C(0)=1",,16],[2,21,"C(2)=21"],[4,17,"C(4)=17",,16],[5,21,"C(5)=21"]],{y0:-2,y1:24});
+
+/* ---------- тапсырмалар ---------- */
+const TASKS = [
+/* ===================== ТЕКСЕРУ ===================== */
+{sec:"check", id:"m1", n:"1", pts:2, tag:"Көпжақ жазбасы · ең қысқа жол",
+ q:R`Құмырсқа қыры $5$ см болатын қағаз кубтың $M$ нүктесінде отыр. $M$ және $N$ нүктелері сәйкесінше $B_1$ және $D$ төбелерінен $1$ см қашықтықта жатыр ($M \in B_1C_1$, $N \in DC$). Құмырсқа $N$ нүктесіне жету үшін ең қысқа жол қандай болады? Сол қашықтықты табыңыз.`,
+ fig:CUBE,
+ orig:"Муравей сидит на точке M бумажного куба с ребром 5 см. Как ему доползти до точки N чтобы его путь был кратчайшим, если точки M и N находятся на расстояние 1 см от вершин B₁ и D соответственно? И найдите это расстояние.",
+ ans:R`$\sqrt{89}\approx 9{,}43$ см. Жол артқы жақ $BB_1C_1C$ бойымен $CC_1$ қырының ортасына дейін, сосын оң жақ $DD_1C_1C$ бойымен $N$-ге дейін түзу.`,
+ hints:[
+  R`Құмырсқа кубтың ішінен өте алмайды, тек беттері бойымен жүреді. Жазық бетте ең қысқа жол түзу кесінді. Сондықтан кубты <b>жазып</b>, $M$ мен $N$ бір жазықтықта болатындай етіңіз.`,
+  R`$M$ екі жақтың шекарасында: үстіңгі және артқы. $N$ де екі жақтың шекарасында: астыңғы және оң жақ. Үш жазбаны салыстырыңыз: «артқы + оң», «үстіңгі + оң», «артқы + астыңғы».`,
+  R`«Артқы + оң» жазбасында: $M$-нен $CC_1$-ге дейін $5-1=4$, $CC_1$-ден $N$-ге дейін $5-1=4$, биіктік айырмасы $5$. Пифагор: $\sqrt{(4+4)^2+5^2}$.`],
+ sol:R`<ol>
+<li>Беттегі ең қысқа жол = жазбадағы түзу кесінді. Бірнеше жазбаны тексеріп, ең кішісін аламыз.</li>
+<li><b>Артқы жақ + оң жақ</b> (ортақ қыры $CC_1$). Оларды бір жазықтыққа жаямыз: көлденеңінен $M$-нен $C_1$-ге дейін $4$ см, $C$-дан $N$-ге дейін $4$ см, барлығы $8$; тігінен $M$ жоғарыда, $N$ төменде, айырма $5$.<br>$MN=\sqrt{8^2+5^2}=\sqrt{89}\approx 9{,}43$.</li>
+<li><b>Үстіңгі + оң жақ</b> (ортақ қыры $C_1D_1$): бір бағытта $5-1+5=9$, екіншісінде $4$ → $\sqrt{81+16}=\sqrt{97}\approx 9{,}85$.</li>
+<li><b>Артқы + астыңғы</b> (ортақ қыры $BC$): $\sqrt{4^2+(5+4)^2}=\sqrt{97}$.</li>
+<li>Ең кішісі $\sqrt{89}$. Түзу $CC_1$ қырын биіктіктің жартысында, яғни $CC_1$-дің <b>ортасында</b> қияды ($8$-дің $4$-і → $5$-тің жартысы).</li></ol>
+<div class="fig">${NET}</div>
+<p><b>Жауабы:</b> $\sqrt{89}\approx 9{,}43$ см; жол $M \to$ ($CC_1$ ортасы) $\to N$.</p>
+<div class="trap">Тұзақ: кеңістіктегі түзу $MN$ (кубтың ішінен) $\sqrt{4^2+4^2+5^2}=\sqrt{57}$. Бұл құмырсқаға мүмкін емес, себебі ол беттің бойымен жүреді.</div>`},
+
+{sec:"check", id:"m2", n:"2", pts:1, tag:"Фотода жоқ",
+ q:R`<i>2-тапсырма фотоларда түспей қалған: көрінетіні тек оның баллы [1]. Фотосын жібер, қосып қоямын.</i>`,
+ none:true},
+
+{sec:"check", id:"m3", n:"3", pts:2, tag:"Дәрежелік функцияның туындысы",
+ q:R`Функцияның туындысын табыңыз: $$y=5x^{-\frac15}+3\sqrt[3]{x^4}+4$$`,
+ orig:"Найдите производную функций: y = 5x^(−1/5) + 3∛(x⁴) + 4",
+ ans:R`$y'=-x^{-\frac65}+4x^{\frac13}=-\dfrac{1}{x\sqrt[5]{x}}+4\sqrt[3]{x}$`,
+ hints:[
+  R`Алдымен түбірді дәрежеге айналдырыңыз: $\sqrt[n]{x^m}=x^{\frac mn}$.`,
+  R`$(x^n)'=n\,x^{n-1}$; тұрақтының туындысы $0$. Көрсеткіштен $1$ азайтқанда бөлшекпен абай болыңыз: $-\frac15-1=-\frac65$.`],
+ sol:R`<ol><li>$\sqrt[3]{x^4}=x^{\frac43}$, сондықтан $y=5x^{-\frac15}+3x^{\frac43}+4$.</li>
+<li>$\left(5x^{-\frac15}\right)'=5\cdot\left(-\frac15\right)x^{-\frac15-1}=-x^{-\frac65}$.</li>
+<li>$\left(3x^{\frac43}\right)'=3\cdot\frac43\,x^{\frac43-1}=4x^{\frac13}$.</li>
+<li>$(4)'=0$.</li></ol>
+<p>$y'=-x^{-\frac65}+4x^{\frac13}=-\dfrac{1}{x\sqrt[5]{x}}+4\sqrt[3]{x}$.</p>
+<div class="trap">Жиі қате: $-\frac15-1=-\frac45$ деп жазу. Дұрысы $-\frac65$. Тағы бір қате: $+4$-ті жоғалтпай, туындыда $4$ деп қалдыру.</div>`},
+
+{sec:"check", id:"m4", n:"4", pts:4, tag:"Дұрыс пирамида элементтері",
+ q:R`Табанының қабырғасы $8\sqrt2$ см, биіктігі $15$ см болатын дұрыс төртбұрышты пирамиданың бүйір қырының ұзындығын және апофемасын табыңыз.`,
+ orig:"Найдите длину бокового ребра и апофему правильной четырёхугольной пирамиды, если сторона основания равна 8√2 см, а высота пирамиды 15 см.",
+ ans:R`Бүйір қыры $17$ см; апофема $\sqrt{257}\approx 16{,}03$ см.`,
+ hints:[
+  R`Пирамида төбесінің проекциясы табан шаршының центрі $O$ болады. Екі түрлі тікбұрышты үшбұрыш бар: бірі <b>бүйір қырына</b>, бірі <b>апофемаға</b>.`,
+  R`Бүйір қыры үшін катет = <b>диагональдың жартысы</b>: $\frac{a\sqrt2}{2}$. Апофема үшін катет = <b>қабырғаның жартысы</b> (центрден қабырғаға дейін): $\frac a2$.`,
+  R`$a=8\sqrt2$ болса, диагональ $a\sqrt2=16$, жартысы $8$; қабырғаның жартысы $4\sqrt2$.`],
+ sol:R`<ol><li>Табан диагоналі: $d=a\sqrt2=8\sqrt2\cdot\sqrt2=16$, $OA=8$.</li>
+<li>Бүйір қыры: $SA=\sqrt{SO^2+OA^2}=\sqrt{15^2+8^2}=\sqrt{289}=17$ см.</li>
+<li>$O$-дан қабырғаға дейінгі қашықтық $OK=\frac a2=4\sqrt2$, $OK^2=32$.</li>
+<li>Апофема: $SK=\sqrt{SO^2+OK^2}=\sqrt{225+32}=\sqrt{257}\approx16{,}03$ см.</li></ol>
+<p>Тексеру: апофема бүйір қырынан кіші болуы керек ($16{,}03<17$) ✔. Немесе $SK=\sqrt{SA^2-(a/2)^2}=\sqrt{289-32}=\sqrt{257}$ ✔.</p>
+<div class="trap">Тұзақ: апофемада диагональдың жартысын ($8$) алу → $17$ шығады, яғни апофема бүйір қырына тең болып қалады. Бұл мүмкін емес.</div>`},
+
+{sec:"check", id:"m5", n:"5", pts:9, tag:"Функцияны туынды арқылы зерттеу",
+ q:R`$y=\frac13x^3-0{,}5x^2-2x+3$ функциясы берілген.
+<ol type="a"><li>Туынды арқылы функцияның кризистік нүктелерін анықтаңыз. <span class="mut">[3]</span></li>
+<li>Функцияның монотондылық аралықтарын анықтаңыз. <span class="mut">[2]</span></li>
+<li>Функцияның екінші ретті туындысын табыңыз. <span class="mut">[1]</span></li>
+<li>Екінші ретті туынды арқылы кризистік нүктелердің сипатын анықтап, олардың координаталарын табыңыз. <span class="mut">[2]</span></li>
+<li>Функция графигінің эскизін салыңыз. <span class="mut">[1]</span></li></ol>`,
+ orig:"Дана функция y = ⅓x³ − 0,5x² − 2x + 3. a) критические точки; b) промежутки монотонности; c) вторая производная; d) характер критических точек и их координаты; e) эскиз графика.",
+ ans:R`a) $x=-1$, $x=2$. b) өседі: $(-\infty;-1]$ және $[2;+\infty)$; кемиді: $[-1;2]$. c) $y''=2x-1$. d) $y''(-1)=-3<0$ → максимум $\left(-1;\ \frac{25}{6}\right)$; $y''(2)=3>0$ → минимум $\left(2;\ -\frac13\right)$. e) эскиз «Шешімі» бөлімінде.`,
+ hints:[
+  R`a) $y'=x^2-x-2$. Кризистік нүкте: $y'=0$ (немесе $y'$ жоқ; бұл жерде $y'$ барлық жерде бар).`,
+  R`b) $y'=(x-2)(x+1)$. Сан түзуінде $-1$ және $2$ нүктелерін белгілеп, әр аралықта $y'$ таңбасын тексеріңіз (мысалы $x=0$: $y'=-2<0$).`,
+  R`d) $y''<0$ → «қақпақ» ∩ → максимум; $y''>0$ → «тостаған» ∪ → минимум. Координата үшін $x$-ті <b>бастапқы</b> $y$-ке қойыңыз, $y'$-ке емес.`,
+  R`e) Эскиз үшін: экстремум нүктелері, $Oy$ осімен қиылысу $(0;3)$, шеттердегі бағыт ($x\to+\infty$ кезде $y\to+\infty$).`],
+ sol:R`<p><b>a)</b> $y'=\frac13\cdot3x^2-0{,}5\cdot2x-2=x^2-x-2$. $x^2-x-2=0 \Rightarrow (x-2)(x+1)=0 \Rightarrow x_1=-1,\ x_2=2$.</p>
+<p><b>b)</b> Таңбалар:</p>
+<table><tr><th>$x$</th><td>$(-\infty;-1)$</td><td>$-1$</td><td>$(-1;2)$</td><td>$2$</td><td>$(2;+\infty)$</td></tr>
+<tr><th>$y'$</th><td>$+$</td><td>$0$</td><td>$-$</td><td>$0$</td><td>$+$</td></tr>
+<tr><th>$y$</th><td>↗</td><td>max</td><td>↘</td><td>min</td><td>↗</td></tr></table>
+<p>Өседі: $(-\infty;-1]$ және $[2;+\infty)$; кемиді: $[-1;2]$.</p>
+<p><b>c)</b> $y''=(x^2-x-2)'=2x-1$.</p>
+<p><b>d)</b> $y''(-1)=-3<0$ → $x=-1$ максимум нүктесі. $y(-1)=-\frac13-\frac12+2+3=\frac{25}{6}=4\frac16$.<br>
+$y''(2)=3>0$ → $x=2$ минимум нүктесі. $y(2)=\frac83-2-4+3=-\frac13$.<br>
+Координаталар: $\max\left(-1;\frac{25}{6}\right)$, $\min\left(2;-\frac13\right)$.</p>
+<p><b>e)</b> Қосымша: $(0;3)$; иілу нүктесі $y''=0 \Rightarrow x=\frac12$.</p>
+<div class="fig">${GRAPH5}</div>
+<div class="trap">Жиі қате: координатаны $y'$-тен есептеу (ол әрқашан $0$ береді). Тағы: «кризистік нүкте» деп тек $x$ емес, аралықты жазу.</div>`},
+
+{sec:"check", id:"m6", n:"6", pts:4, tag:"Алғашқы функция · нүкте арқылы",
+ q:R`$\dfrac{dy}{dx}=\sqrt[3]{x^4}+\sqrt x$ берілген. Функция $(1;3)$ нүктесі арқылы өтетіні белгілі болса, $y(x)$ функциясын табыңыз.`,
+ orig:"Дано: dy/dx = ∛(x⁴) + √x. Найдите функцию y(x), если известно, что она проходит через точку с координатами (1;3).",
+ ans:R`$y=\frac37x^{\frac73}+\frac23x^{\frac32}+\frac{40}{21}$`,
+ hints:[
+  R`$y$ = $\frac{dy}{dx}$-тің алғашқы функциясы. Түбірлерді дәрежеге айналдырыңыз: $x^{\frac43}+x^{\frac12}$.`,
+  R`$\int x^n\,dx=\frac{x^{n+1}}{n+1}+C$. Көрсеткішке $1$ қосып, <b>жаңа көрсеткішке</b> бөліңіз: $\frac{x^{7/3}}{7/3}=\frac37x^{7/3}$.`,
+  R`$+C$-ны ұмытпаңыз! $x=1$, $y=3$ қойып, $C$-ны табыңыз.`],
+ sol:R`<ol><li>$\frac{dy}{dx}=x^{\frac43}+x^{\frac12}$.</li>
+<li>$y=\dfrac{x^{\frac73}}{\frac73}+\dfrac{x^{\frac32}}{\frac32}+C=\frac37x^{\frac73}+\frac23x^{\frac32}+C$.</li>
+<li>$(1;3)$: $3=\frac37+\frac23+C=\frac{9}{21}+\frac{14}{21}+C=\frac{23}{21}+C \Rightarrow C=\frac{63-23}{21}=\frac{40}{21}$.</li></ol>
+<p>$y=\frac37x^{\frac73}+\frac23x^{\frac32}+\frac{40}{21}=\frac37x^2\sqrt[3]{x}+\frac23x\sqrt x+\frac{40}{21}$.</p>
+<p>Тексеру: $y'=\frac37\cdot\frac73x^{\frac43}+\frac23\cdot\frac32x^{\frac12}=x^{\frac43}+x^{\frac12}$ ✔.</p>
+<div class="trap">Жиі қате: интегралдың орнына туынды алу ($\frac43x^{\frac13}$) немесе $C$-сыз жауап беру. Сондай-ақ $\frac{x^{7/3}}{7/3}$-ті $\frac73x^{7/3}$ деп бөлшекті төңкермей жазу.</div>`},
+
+{sec:"check", id:"m7", n:"7", pts:6, tag:"Қиық пирамида",
+ q:R`Биіктігі $12$, табандарының қабырғалары $10$ және $20$ болатын дұрыс төртбұрышты қиық пирамида берілген. Табыңыз:
+<ol type="a"><li>осы пирамиданың апофемасын; <span class="mut">[2]</span></li>
+<li>қиық пирамиданың толық бетінің ауданын. <span class="mut">[4]</span></li></ol>`,
+ fig:FRUSTUM,
+ orig:"Дана правильная четырехугольная усеченная пирамида, высота 12, стороны оснований 10 и 20. Найдите: a) апофему; b) площадь полной поверхности.",
+ ans:R`a) $k=13$. b) $S_{\text{толық}}=1280$.`,
+ hints:[
+  R`Апофема — бүйір жақтың (тең бүйірлі трапецияның) биіктігі. Қиманы екі табанның қабырғаларының орталары арқылы жүргізіңіз: тікбұрышты трапеция шығады.`,
+  R`Тікбұрышты үшбұрыштың катеттері: биіктік $h=12$ және $\frac{20}{2}-\frac{10}{2}=5$. Гипотенузасы — апофема.`,
+  R`$S_{\text{толық}}=S_1+S_2+S_{\text{бүйір}}$; $S_{\text{бүйір}}=4\cdot\frac{a+b}{2}\cdot k$ (төрт трапеция).`],
+ sol:R`<p><b>a)</b> Табандардың центрлерінен қабырғаларға дейінгі қашықтықтар: $\frac{20}{2}=10$ және $\frac{10}{2}=5$. Айырмасы $5$.<br>
+$k=\sqrt{h^2+5^2}=\sqrt{144+25}=\sqrt{169}=13$.</p>
+<p><b>b)</b> $S_1=10^2=100$, $S_2=20^2=400$.<br>
+Бір бүйір жақ — трапеция: $\frac{10+20}{2}\cdot13=195$. Төртеуі: $S_{\text{бүйір}}=780$.<br>
+$S_{\text{толық}}=100+400+780=1280$.</p>
+<div class="trap">Тұзақтар: (1) катет ретінде $20-10=10$ алу (жартысын емес) → $\sqrt{244}$; (2) апофеманың орнына биіктікті ($12$) трапецияның биіктігі деп алу; (3) толық бетке табандарды қоспау.</div>`},
+
+{sec:"check", id:"m8", n:"8", pts:null, tag:"Цилиндр қимасы",
+ q:R`Цилиндрде осіне параллель ауданы $64\ \text{см}^2$ қима жүргізілген, осы жазықтық пен цилиндр осінің арақашықтығы $3$. Табанының радиусы $5$ болса, цилиндрдің толық бетінің ауданын табыңыз.`,
+ fig:CYL,
+ orig:"Параллельно оси в цилиндре проведено сечение площадью 64 см², расстояние между данной плоскостью и осью цилиндра равна 3. Найдите площадь полной поверхности цилиндра, если радиус основания равен 5.",
+ ans:R`$S_{\text{толық}}=130\pi\approx 408{,}4\ \text{см}^2$ (мұнда хорда $8$, биіктік $8$).`,
+ hints:[
+  R`Оске параллель қима — тіктөртбұрыш. Оның бір қабырғасы — цилиндрдің биіктігі $h$, екіншісі — табандағы хорда $x$.`,
+  R`Табанды үстінен қараңыз: центрден хордаға дейінгі қашықтық $d=3$, радиус $r=5$. Хорданың жартысы: $\sqrt{r^2-d^2}$.`,
+  R`$x\cdot h=64$ арқылы $h$-ты табыңыз. Сосын $S_{\text{толық}}=2\pi r(r+h)$.`],
+ sol:R`<ol><li>Хорданың жартысы: $\sqrt{5^2-3^2}=4$, хорда $x=8$.</li>
+<li>Қима ауданы $x\cdot h=64 \Rightarrow h=8$.</li>
+<li>$S_{\text{толық}}=2\pi r^2+2\pi rh=2\pi\cdot25+2\pi\cdot5\cdot8=50\pi+80\pi=130\pi\approx408{,}4\ \text{см}^2$.</li></ol>
+<div class="trap">Тұзақ: хорданың жартысын ($4$) толық қабырға деп алу → $h=16$. Немесе тек бүйір бетін ($80\pi$) жазу, табандарды ұмыту.</div>`},
+
+{sec:"check", id:"m9", n:"9", pts:6, tag:"Кесіндідегі ең үлкен / ең кіші мән",
+ q:R`Химиялық реакция барысында $C$ затының концентрациясы (моль/л) $C(t)=t^3-9t^2+24t+1$ заңы бойынша өзгереді, мұндағы $t$ — уақыт (минут), $[0;5]$ аралығында. $0$-ден $5$ минутқа дейінгі уақыт кесіндісінде концентрацияның ең үлкен және ең кіші мәнін табыңыз.`,
+ orig:"C(t) = t³ − 9t² + 24t + 1, t ∈ [0; 5]. Найдите наибольшее и наименьшее значение концентрации вещества на отрезке времени от 0 до 5 минут.",
+ ans:R`Ең үлкен мәні $21$ моль/л ($t=2$ және $t=5$ кезде); ең кіші мәні $1$ моль/л ($t=0$ кезде).`,
+ hints:[
+  R`Алгоритм: (1) $C'(t)$; (2) $C'(t)=0$; (3) $[0;5]$ ішіндегі нүктелерді ғана қалдыру; (4) мәндерді кризистік нүктелерде <b>және</b> кесіндінің ұштарында есептеу; (5) салыстыру.`,
+  R`$C'(t)=3t^2-18t+24=3(t^2-6t+8)=3(t-2)(t-4)$.`,
+  R`Төрт мәнді есептеңіз: $C(0)$, $C(2)$, $C(4)$, $C(5)$.`],
+ sol:R`<ol><li>$C'(t)=3t^2-18t+24=3(t-2)(t-4)$; $C'=0 \Rightarrow t=2,\ t=4$ — екеуі де $[0;5]$ ішінде.</li>
+<li>$C(0)=1$<br>$C(2)=8-36+48+1=21$<br>$C(4)=64-144+96+1=17$<br>$C(5)=125-225+120+1=21$</li>
+<li>Ең үлкені $21$ ($t=2$ және $t=5$), ең кішісі $1$ ($t=0$).</li></ol>
+<div class="fig">${GRAPH9}</div>
+<div class="trap">Тұзақ: кесіндінің ұштарын тексермеу. Сонда ең кіші мәнді $17$ (жергілікті минимум) деп қате жазасыз, ал шын мәнінде ол $C(0)=1$. Жергілікті минимум ≠ кесіндідегі ең кіші мән.</div>`},
+
+/* ===================== ЖАТТЫҒУ ===================== */
+{sec:"practice", id:"p1a", n:"1.1", tag:"Ең қысқа жол · куб",
+ q:R`Қыры $4$ см кубтың $A$ төбесінен қарама-қарсы $C_1$ төбесіне дейін құмырсқа беттің бойымен жүреді. Ең қысқа жолдың ұзындығын табыңыз.`,
+ ans:R`$4\sqrt5\approx 8{,}94$ см`,
+ hints:[R`Екі көршілес жақты (мысалы алдыңғы және оң) бір жазықтыққа жайыңыз. $4\times8$ тіктөртбұрыш шығады.`,
+  R`$A$ мен $C_1$ осы тіктөртбұрыштың қарама-қарсы бұрыштарында. Диагоналын табыңыз.`],
+ sol:R`<p>Жазбада $A$ мен $C_1$ арасы: көлденеңінен $4+4=8$, тігінен $4$. $\sqrt{8^2+4^2}=\sqrt{80}=4\sqrt5\approx8{,}94$ см. Жол бір қырдың <b>ортасы</b> арқылы өтеді.</p>
+<p>Салыстыру: қырлар бойымен $4+4+4=12$; кеңістіктік диагональ $4\sqrt3\approx6{,}93$ (ішінен, болмайды).</p>`},
+
+{sec:"practice", id:"p1b", n:"1.2", tag:"Ең қысқа жол · куб",
+ q:R`Қыры $6$ см кубта $M$ — $B_1C_1$ қырының ортасы, $N$ — $DC$ қырында, $D$-дан $2$ см қашықтықта (суреттегідей орналасу). Беттің бойымен $M$-нен $N$-ге дейінгі ең қысқа жолды табыңыз.`,
+ fig:CUBE,
+ ans:R`$\sqrt{85}\approx 9{,}22$ см (артқы жақ + оң жақ жазбасы)`,
+ hints:[R`Ментордың 1-тапсырмасындағыдай үш жазбаны тексеріңіз.`,
+  R`«Артқы + оң»: $M$-нен $C_1$-ге $3$, $C$-дан $N$-ге $6-2=4$; тігінен $6$.`],
+ sol:R`<ul><li>Артқы + оң: $\sqrt{(3+4)^2+6^2}=\sqrt{85}\approx9{,}22$.</li>
+<li>Үстіңгі + оң: $\sqrt{(3+6)^2+4^2}=\sqrt{97}\approx9{,}85$.</li>
+<li>Артқы + астыңғы: $\sqrt{3^2+(6+4)^2}=\sqrt{109}\approx10{,}44$.</li></ul>
+<p>Ең кішісі $\sqrt{85}$ см. Түзу $CC_1$-ді қияды: $6-6\cdot\frac37=\frac{24}{7}\approx3{,}43$ биіктікте ($0$ мен $6$ арасында, демек жазба дұрыс).</p>`},
+
+{sec:"practice", id:"p1c", n:"1.3", tag:"Ең қысқа жол · параллелепипед",
+ q:R`Өлшемдері $3\times4\times5$ см тікбұрышты параллелепипедтің бір төбесінен қарама-қарсы төбесіне дейін беттің бойымен ең қысқа жолды табыңыз.`,
+ ans:R`$\sqrt{74}\approx8{,}60$ см`,
+ hints:[R`Үш түрлі жазба бар: $\sqrt{(a+b)^2+c^2}$, $\sqrt{(a+c)^2+b^2}$, $\sqrt{(b+c)^2+a^2}$.`,
+  R`Үшеуін де есептеп, ең кішісін алыңыз. Ереже: ең ұзын қыр «жалғыз» тұрғанда жол ең қысқа.`],
+ sol:R`<ul><li>$\sqrt{(3+4)^2+5^2}=\sqrt{74}\approx8{,}60$</li><li>$\sqrt{(3+5)^2+4^2}=\sqrt{80}\approx8{,}94$</li><li>$\sqrt{(4+5)^2+3^2}=\sqrt{90}\approx9{,}49$</li></ul>
+<p>Жауабы: $\sqrt{74}$ см. Кубта барлық жазба бірдей, ал параллелепипедте әрқашан бірнешеуін салыстыру керек.</p>`},
+
+{sec:"practice", id:"p3a", n:"3.1", tag:"Туынды",
+ q:R`Туындысын табыңыз: $y=4x^{-\frac14}+2\sqrt[5]{x^3}-7$`,
+ ans:R`$y'=-x^{-\frac54}+\frac65x^{-\frac25}$`,
+ hints:[R`$\sqrt[5]{x^3}=x^{\frac35}$.`,R`$-\frac14-1=-\frac54$; $\frac35-1=-\frac25$.`],
+ sol:R`<p>$y=4x^{-\frac14}+2x^{\frac35}-7$.<br>$y'=4\cdot(-\frac14)x^{-\frac54}+2\cdot\frac35x^{-\frac25}-0=-x^{-\frac54}+\frac65x^{-\frac25}=-\dfrac{1}{x\sqrt[4]{x}}+\dfrac{6}{5\sqrt[5]{x^2}}$.</p>`},
+
+{sec:"practice", id:"p3b", n:"3.2", tag:"Туынды",
+ q:R`Туындысын табыңыз: $y=\dfrac{6}{\sqrt[3]{x}}+x^2\sqrt x$`,
+ ans:R`$y'=-2x^{-\frac43}+\frac52x^{\frac32}$`,
+ hints:[R`Бөлшекті теріс дәрежеге айналдырыңыз: $\frac{6}{\sqrt[3]{x}}=6x^{-\frac13}$.`,R`Көбейтіндіні бір дәреже етіңіз: $x^2\sqrt x=x^{2+\frac12}=x^{\frac52}$.`],
+ sol:R`<p>$y=6x^{-\frac13}+x^{\frac52}$.<br>$y'=6\cdot(-\frac13)x^{-\frac43}+\frac52x^{\frac32}=-2x^{-\frac43}+\frac52x^{\frac32}=-\dfrac{2}{x\sqrt[3]{x}}+\frac52x\sqrt x$.</p>
+<div class="trap">Тұзақ: $\frac{6}{\sqrt[3]{x}}$-тің туындысын «бөлімнің туындысы» деп $\frac{6}{\frac13x^{-2/3}}$ жазу. Алдымен дәрежеге айналдыр!</div>`},
+
+{sec:"practice", id:"p3c", n:"3.3", tag:"Туындының мәні",
+ q:R`$y=3x^{\frac23}-10x^{-\frac15}$ болса, $y'(1)$ мәнін табыңыз.`,
+ ans:R`$y'(1)=4$`,
+ hints:[R`Алдымен $y'$ табыңыз, сосын $x=1$ қойыңыз ($1$-дің кез келген дәрежесі $1$).`],
+ sol:R`<p>$y'=3\cdot\frac23x^{-\frac13}-10\cdot(-\frac15)x^{-\frac65}=2x^{-\frac13}+2x^{-\frac65}$.<br>$y'(1)=2+2=4$.</p>
+<div class="trap">Тұзақ: $-10\cdot(-\frac15)=+2$. Таңбаны жоғалтсаңыз $0$ шығады.</div>`},
+
+{sec:"practice", id:"p4a", n:"4.1", tag:"Дұрыс пирамида",
+ q:R`Дұрыс төртбұрышты пирамиданың табан қабырғасы $6$, биіктігі $4$. Апофемасы мен бүйір қырын табыңыз.`,
+ ans:R`Апофема $5$; бүйір қыры $\sqrt{34}\approx5{,}83$`,
+ hints:[R`Апофема: катеттер $h$ және $\frac a2=3$. Бүйір қыры: катеттер $h$ және $\frac{a\sqrt2}{2}=3\sqrt2$.`],
+ sol:R`<p>Апофема $=\sqrt{4^2+3^2}=5$.<br>Бүйір қыры $=\sqrt{4^2+(3\sqrt2)^2}=\sqrt{16+18}=\sqrt{34}$.<br>Тексеру: $\sqrt{34}>5$ ✔ (қыр апофемадан ұзын).</p>`},
+
+{sec:"practice", id:"p4b", n:"4.2", tag:"Дұрыс пирамида · кері есеп",
+ q:R`Дұрыс төртбұрышты пирамиданың апофемасы $10$, табан қабырғасы $12$. Пирамиданың биіктігі мен бүйір қырын табыңыз.`,
+ ans:R`$h=8$; бүйір қыры $2\sqrt{34}\approx11{,}66$`,
+ hints:[R`Биіктік: $h=\sqrt{k^2-(a/2)^2}$.`,R`Бүйір қыры бүйір жақ үшбұрышынан да шығады: $\sqrt{k^2+(a/2)^2}$ (апофема — бүйір жақтың медианасы әрі биіктігі).`],
+ sol:R`<p>$h=\sqrt{10^2-6^2}=8$.<br>Бүйір қыры $=\sqrt{k^2+6^2}=\sqrt{136}=2\sqrt{34}$. Тексеру басқа жолмен: $\sqrt{h^2+(6\sqrt2)^2}=\sqrt{64+72}=\sqrt{136}$ ✔.</p>`},
+
+{sec:"practice", id:"p4c", n:"4.3", tag:"Дұрыс үшбұрышты пирамида",
+ q:R`Дұрыс үшбұрышты пирамиданың табан қабырғасы $6\sqrt3$, биіктігі $4$. Бүйір қыры мен апофемасын табыңыз.`,
+ ans:R`Бүйір қыры $2\sqrt{13}\approx7{,}21$; апофема $5$`,
+ hints:[R`Мұнда центр — сырттай және іштей сызылған шеңберлердің ортақ центрі. Бүйір қыры үшін $R=\frac{a}{\sqrt3}$, апофема үшін $r=\frac{a}{2\sqrt3}$.`],
+ sol:R`<p>$R=\frac{6\sqrt3}{\sqrt3}=6$, $r=\frac{6\sqrt3}{2\sqrt3}=3$.<br>Бүйір қыры $=\sqrt{16+36}=\sqrt{52}=2\sqrt{13}$; апофема $=\sqrt{16+9}=5$.</p>
+<div class="trap">Төртбұрыштыда: $R$ = диагональдың жартысы, $r=\frac a2$. Үшбұрыштыда: $R=\frac{a}{\sqrt3}$, $r=\frac{a}{2\sqrt3}$. Екеуін шатастырмаңыз.</div>`},
+
+{sec:"practice", id:"p5a", n:"5.1", tag:"Функцияны зерттеу",
+ q:R`$y=x^3-3x^2-9x+5$ функциясы үшін: кризистік нүктелер, монотондылық аралықтары, $y''$, экстремумдардың сипаты мен координаталары, эскиз.`,
+ ans:R`Кризистік: $-1$, $3$. Өседі $(-\infty;-1]$, $[3;+\infty)$; кемиді $[-1;3]$. $y''=6x-6$. $\max(-1;10)$, $\min(3;-22)$.`,
+ hints:[R`$y'=3x^2-6x-9=3(x-3)(x+1)$.`,R`$y''(-1)=-12$, $y''(3)=12$.`,R`$y(-1)=-1-3+9+5$; $y(3)=27-27-27+5$.`],
+ sol:R`<p>$y'=3(x^2-2x-3)=3(x-3)(x+1)=0 \Rightarrow x=-1;\ 3$.<br>
+Таңба: $+$ / $-$ / $+$ → өседі $(-\infty;-1]$ және $[3;+\infty)$, кемиді $[-1;3]$.<br>
+$y''=6x-6$: $y''(-1)=-12<0$ → max, $y(-1)=10$; $y''(3)=12>0$ → min, $y(3)=-22$.<br>
+Иілу нүктесі $x=1$, $y(1)=-6$; $Oy$: $(0;5)$.</p><div class="fig">${GRAPH5a}</div>`},
+
+{sec:"practice", id:"p5b", n:"5.2", tag:"Функцияны зерттеу · теріс коэффициент",
+ q:R`$y=-\frac13x^3+2x^2-3x+1$ функциясы үшін: кризистік нүктелер, монотондылық, $y''$, экстремумдар мен олардың координаталары, эскиз.`,
+ ans:R`Кризистік: $1$, $3$. Кемиді $(-\infty;1]$, $[3;+\infty)$; өседі $[1;3]$. $y''=-2x+4$. $\min\left(1;-\frac13\right)$, $\max(3;1)$.`,
+ hints:[R`$y'=-x^2+4x-3=-(x-1)(x-3)$. Алдында минус тұр, сондықтан таңбалар ментордың есебіне қарағанда керісінше.`,R`$x=2$ қойып тексеріңіз: $y'(2)=1>0$, яғни ортада өседі.`],
+ sol:R`<p>$y'=-(x-1)(x-3)=0 \Rightarrow x=1;\ 3$. Таңба: $-$ / $+$ / $-$.<br>
+Кемиді $(-\infty;1]$ және $[3;+\infty)$; өседі $[1;3]$.<br>
+$y''=-2x+4$: $y''(1)=2>0$ → min, $y(1)=-\frac13+2-3+1=-\frac13$; $y''(3)=-2<0$ → max, $y(3)=-9+18-9+1=1$.</p><div class="fig">${GRAPH5b}</div>
+<div class="trap">Тұзақ: $x^3$ алдында минус болса, сол жақта график жоғарыда, оң жақта төменде. «Алдымен max, сосын min» деп жаттап алмаңыз — таңбаны тексеріңіз.</div>`},
+
+{sec:"practice", id:"p6a", n:"6.1", tag:"Алғашқы функция · нүкте",
+ q:R`$\dfrac{dy}{dx}=\sqrt[3]{x}+x\sqrt x$ және график $(1;2)$ арқылы өтеді. $y(x)$ табыңыз.`,
+ ans:R`$y=\frac34x^{\frac43}+\frac25x^{\frac52}+\frac{17}{20}$`,
+ hints:[R`$x^{\frac13}+x^{\frac32}$. Көрсеткіштер $+1$: $\frac43$ және $\frac52$.`,R`$2=\frac34+\frac25+C$.`],
+ sol:R`<p>$y=\frac{x^{4/3}}{4/3}+\frac{x^{5/2}}{5/2}+C=\frac34x^{\frac43}+\frac25x^{\frac52}+C$.<br>$2=\frac{15}{20}+\frac{8}{20}+C \Rightarrow C=\frac{17}{20}$.</p>`},
+
+{sec:"practice", id:"p6b", n:"6.2", tag:"Алғашқы функция · нүкте",
+ q:R`$\dfrac{dy}{dx}=6\sqrt x-\dfrac{4}{x^3}$ және график $(1;5)$ арқылы өтеді. $y(x)$ табыңыз.`,
+ ans:R`$y=4x\sqrt x+\dfrac{2}{x^2}-1$`,
+ hints:[R`$-\frac{4}{x^3}=-4x^{-3}$. Алғашқысы: $-4\cdot\frac{x^{-2}}{-2}=2x^{-2}$.`],
+ sol:R`<p>$y=6\cdot\frac{x^{3/2}}{3/2}-4\cdot\frac{x^{-2}}{-2}+C=4x^{\frac32}+2x^{-2}+C$.<br>$5=4+2+C \Rightarrow C=-1$.<br>$y=4x\sqrt x+\frac{2}{x^2}-1$.</p>
+<div class="trap">Тұзақ: теріс дәрежеде $-3+1=-2$, ал $-4$-ті $-2$-ге бөлгенде $+2$ болады.</div>`},
+
+{sec:"practice", id:"p6c", n:"6.3", tag:"Алғашқы функция · нүкте",
+ q:R`$y'=3x^2-2x$, ал $y(2)=1$. $y(x)$ табыңыз.`,
+ ans:R`$y=x^3-x^2-3$`,
+ hints:[R`$y=x^3-x^2+C$; $x=2$ қойыңыз.`],
+ sol:R`<p>$y=x^3-x^2+C$; $8-4+C=1 \Rightarrow C=-3$.</p>`},
+
+{sec:"practice", id:"p7a", n:"7.1", tag:"Қиық пирамида",
+ q:R`Дұрыс төртбұрышты қиық пирамиданың табан қабырғалары $4$ және $10$, биіктігі $4$. Апофемасы мен толық бетінің ауданын табыңыз.`,
+ ans:R`$k=5$; $S_{\text{толық}}=256$`,
+ hints:[R`Катет: $\frac{10}{2}-\frac42=3$.`,R`$S=16+100+4\cdot\frac{4+10}{2}\cdot5$.`],
+ sol:R`<p>$k=\sqrt{4^2+3^2}=5$. $S_{\text{бүйір}}=4\cdot7\cdot5=140$. $S_{\text{толық}}=16+100+140=256$.</p>`},
+
+{sec:"practice", id:"p7b", n:"7.2", tag:"Қиық пирамида · кері есеп",
+ q:R`Дұрыс төртбұрышты қиық пирамиданың табан қабырғалары $6$ және $14$, апофемасы $5$. Биіктігін және толық бетінің ауданын табыңыз.`,
+ ans:R`$h=3$; $S_{\text{толық}}=432$`,
+ hints:[R`Катет $\frac{14-6}{2}=4$, гипотенуза $k=5$ → $h=\sqrt{25-16}$.`],
+ sol:R`<p>$h=\sqrt{5^2-4^2}=3$. $S_{\text{бүйір}}=4\cdot\frac{6+14}{2}\cdot5=200$. $S_{\text{толық}}=36+196+200=432$.</p>`},
+
+{sec:"practice", id:"p7c", n:"7.3", tag:"Қиық пирамида · бүйір қыры",
+ q:R`Ментордың 7-тапсырмасындағы қиық пирамиданың ($h=12$, қабырғалары $10$ және $20$) <b>бүйір қырын</b> табыңыз.`,
+ ans:R`$\sqrt{194}\approx13{,}93$`,
+ hints:[R`Енді қиманы <b>диагональ</b> арқылы жүргізіңіз. Катет = диагональдардың жартыларының айырмасы: $\frac{20\sqrt2}{2}-\frac{10\sqrt2}{2}=5\sqrt2$.`,
+  R`Басқа жол: бүйір жақ — трапеция, бүйір қыры $=\sqrt{k^2+5^2}$, мұнда $5=\frac{20-10}{2}$.`],
+ sol:R`<p>$\sqrt{12^2+(5\sqrt2)^2}=\sqrt{144+50}=\sqrt{194}$. Тексеру: $\sqrt{13^2+5^2}=\sqrt{194}$ ✔. Қыр апофемадан ($13$) ұзын ✔.</p>`},
+
+{sec:"practice", id:"p8a", n:"8.1", tag:"Цилиндр қимасы",
+ q:R`Цилиндрдің радиусы $10$, биіктігі $5$. Оске параллель жазықтық осьтен $6$ қашықтықта жүргізілген. Қиманың ауданын және цилиндрдің толық бетінің ауданын табыңыз.`,
+ ans:R`$S_{\text{қима}}=80$; $S_{\text{толық}}=300\pi$`,
+ hints:[R`Хорда $=2\sqrt{10^2-6^2}$.`],
+ sol:R`<p>Хорда $=2\cdot8=16$; $S_{\text{қима}}=16\cdot5=80$.<br>$S_{\text{толық}}=2\pi\cdot10\cdot(10+5)=300\pi\approx942{,}5$.</p>`},
+
+{sec:"practice", id:"p8b", n:"8.2", tag:"Цилиндр қимасы · кері есеп",
+ q:R`Цилиндрдің радиусы $5$, биіктігі $6$. Оске параллель қиманың ауданы $48$. Қима жазықтығы мен осьтің арақашықтығын және бүйір бетінің ауданын табыңыз.`,
+ ans:R`$d=3$; $S_{\text{бүйір}}=60\pi$`,
+ hints:[R`Хорда $=48:6=8$, жартысы $4$. $d=\sqrt{r^2-4^2}$.`],
+ sol:R`<p>Хорда $8$, жартысы $4$, $d=\sqrt{25-16}=3$.<br>$S_{\text{бүйір}}=2\pi rh=2\pi\cdot5\cdot6=60\pi$.</p>`},
+
+{sec:"practice", id:"p8c", n:"8.3", tag:"Цилиндр қимасы",
+ q:R`Оске параллель қиманың ауданы $120$, жазықтық осьтен $5$ қашықтықта, радиусы $13$. Цилиндрдің толық бетінің ауданын табыңыз.`,
+ ans:R`$468\pi\approx1470{,}3$`,
+ hints:[R`Хорда $=2\sqrt{169-25}=24$; $h=120:24$.`],
+ sol:R`<p>Хорда $24$, $h=5$. $S_{\text{толық}}=2\pi\cdot13\cdot(13+5)=468\pi$.</p>`},
+
+{sec:"practice", id:"p9a", n:"9.1", tag:"Ең үлкен / ең кіші мән",
+ q:R`$f(x)=x^3-6x^2+9x+2$ функциясының $[0;4]$ кесіндісіндегі ең үлкен және ең кіші мәнін табыңыз.`,
+ ans:R`Ең үлкені $6$ ($x=1$ және $x=4$); ең кішісі $2$ ($x=0$ және $x=3$)`,
+ hints:[R`$f'=3(x-1)(x-3)$. Тексеретін нүктелер: $0,1,3,4$.`],
+ sol:R`<p>$f(0)=2$, $f(1)=6$, $f(3)=2$, $f(4)=6$. Ең үлкені $6$, ең кішісі $2$. Ментордың 9-тапсырмасындағыдай, мән ұшта да, экстремумда да бірдей болуы мүмкін.</p>`},
+
+{sec:"practice", id:"p9b", n:"9.2", tag:"Ең үлкен / ең кіші мән · қолданбалы",
+ q:R`Дененің биіктігі $h(t)=-t^3+3t^2+9t+10$ (м), $t\in[0;4]$ (с). Ең үлкен және ең кіші биіктікті табыңыз.`,
+ ans:R`Ең үлкені $37$ м ($t=3$); ең кішісі $10$ м ($t=0$)`,
+ hints:[R`$h'=-3t^2+6t+9=-3(t-3)(t+1)$. $t=-1$ кесіндіге кірмейді!`],
+ sol:R`<p>Кризистік: $t=3$ ($t=-1\notin[0;4]$). $h(0)=10$, $h(3)=37$, $h(4)=30$. Ең үлкені $37$, ең кішісі $10$.</p>`},
+
+{sec:"practice", id:"p9c", n:"9.3", tag:"Ең үлкен / ең кіші мән · тұзақ",
+ q:R`$f(x)=x^3-3x$ функциясының $[2;4]$ кесіндісіндегі ең үлкен және ең кіші мәнін табыңыз.`,
+ ans:R`Ең кішісі $2$ ($x=2$); ең үлкені $52$ ($x=4$)`,
+ hints:[R`$f'=3(x^2-1)$, кризистік нүктелер $\pm1$ — екеуі де $[2;4]$-тен <b>тыс</b>. Онда тек ұштарын тексеру жеткілікті.`],
+ sol:R`<p>$x=\pm1\notin[2;4]$, кесіндіде $f'>0$, функция өседі. $f(2)=8-6=2$, $f(4)=64-12=52$.</p>
+<div class="trap">Тұзақ: $f(1)=-2$ мәнін «ең кіші» деп жазу. Бірақ $x=1$ кесіндіге кірмейді.</div>`},
+];
+
+/* ---------- рендер ---------- */
+const KEY="mentor-q2-v1";
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){S={};}
+S.mark=S.mark||{}; S.sec=S.sec||"check";
+const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const MARKS={ok:"✔ Шықты",part:"◐ Жартылай",bad:"✘ Қате"};
+
+function card(t){
+  if(t.none) return `<div class="card"><div class="head"><span class="num">${t.n}.</span><span class="tag">${t.tag}</span>${t.pts?`<span class="pts">[${t.pts}]</span>`:""}</div><div class="q">${t.q}</div></div>`;
+  const m=S.mark[t.id];
+  return `<div class="card" id="c-${t.id}">
+  <div class="head"><span class="num">${t.n}.</span><span class="tag">${t.tag}</span>${t.pts?`<span class="pts">[${t.pts} балл]</span>`:""}</div>
+  <div class="q">${t.q}</div>${t.fig?`<div class="fig">${t.fig}</div>`:""}
+  ${t.orig?`<details class="orig"><summary>Түпнұсқа (орысша)</summary>${t.orig}</details>`:""}
+  <div class="btns">
+    <button class="b ans" data-act="ans" data-id="${t.id}">👁 Жауабы</button>
+    <button class="b hint" data-act="hint" data-id="${t.id}">💡 Кеңес (0/${t.hints.length})</button>
+    <button class="b sol" data-act="sol" data-id="${t.id}">📖 Шешімі</button>
+  </div>
+  <div class="slot-ans"></div><div class="slot-hint"></div><div class="slot-sol"></div>
+  <div class="self">Өзіңді бағала:
+    ${Object.entries(MARKS).map(([k,v])=>`<button class="chip ${k} ${m===k?"on":""}" data-act="mark" data-v="${k}" data-id="${t.id}">${v}</button>`).join("")}
+  </div></div>`;
+}
+const tex=el=>{ if(window.renderMathInElement) renderMathInElement(el,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],throwOnError:false}); };
+function render(){
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.sec===S.sec));
+  const list=document.getElementById("list");
+  const items=TASKS.filter(t=>t.sec===S.sec);
+  list.innerHTML=(S.sec==="check"
+    ? `<p class="mut small">Ментор жіберген тапсырмалар (қазақшаға аударылған, түпнұсқасы әр есептің астында). Бақылау жұмысы сияқты шығар: алдымен бәрін, тексеру кейін.</p>`
+    : `<p class="mut small">Әр ментор тапсырмасына 2–3 ұқсас есеп. Нөмірі сол тапсырмаға сәйкес: 4.2 = 4-тапсырманың 2-нұсқасы.</p>`)
+    + items.map(card).join("");
+  tex(list); prog();
+}
+function prog(){
+  const all=TASKS.filter(t=>!t.none);
+  const c=k=>all.filter(t=>S.mark[t.id]===k).length;
+  document.getElementById("prog").textContent=`✔ ${c("ok")} · ◐ ${c("part")} · ✘ ${c("bad")} / ${all.length}`;
+}
+const byId=id=>TASKS.find(t=>t.id===id);
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.classList.contains("tab")){S.sec=b.dataset.sec;save();render();window.scrollTo(0,0);return;}
+  const t=byId(b.dataset.id); const c=t&&document.getElementById("c-"+t.id);
+  if(b.dataset.act==="ans"){const s=c.querySelector(".slot-ans"); if(s.innerHTML){s.innerHTML="";b.textContent="👁 Жауабы";} else {s.innerHTML=`<div class="box ans"><h4>Жауабы</h4>${t.ans}</div>`;b.textContent="🙈 Жасыру";tex(s);}}
+  if(b.dataset.act==="hint"){const s=c.querySelector(".slot-hint"); const k=s.children.length; if(k<t.hints.length){const d=document.createElement("div");d.className="box hint";d.innerHTML=`<h4>Кеңес ${k+1}</h4>${t.hints[k]}`;s.appendChild(d);tex(d);} b.textContent=`💡 Кеңес (${s.children.length}/${t.hints.length})`; if(s.children.length>=t.hints.length) b.disabled=true;}
+  if(b.dataset.act==="sol"){const s=c.querySelector(".slot-sol"); if(s.innerHTML){s.innerHTML="";b.textContent="📖 Шешімі";} else {s.innerHTML=`<div class="box sol"><h4>Шешімі және түсіндірме</h4>${t.sol}</div>`;b.textContent="📕 Шешімін жасыру";tex(s);}}
+  if(b.dataset.act==="mark"){S.mark[t.id]=S.mark[t.id]===b.dataset.v?undefined:b.dataset.v;save();
+    c.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",S.mark[t.id]===x.dataset.v));prog();}
+});
+document.getElementById("copy").onclick=()=>{
+  const line=t=>`${t.sec==="check"?"Ментор":"Жаттығу"} ${t.n} (${t.tag}): ${S.mark[t.id]?MARKS[S.mark[t.id]]:"— белгісіз"}`;
+  const txt="Ментор тапсырмалары · математика 2-тоқсан · "+new Date().toLocaleString("kk-KZ")+"\n"+TASKS.filter(t=>!t.none).map(line).join("\n");
+  (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>alert("Көшірілді. Aibek Learn чатына қой."),()=>prompt("Көшіріп ал:",txt));
+};
+document.getElementById("reset").onclick=()=>{if(confirm("Барлық белгілерді өшіру?")){S.mark={};save();render();}};
+window.addEventListener("DOMContentLoaded",()=>{render();});
+</script>
+</body>
+</html>

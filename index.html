@@ -338,6 +338,7 @@ function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">
 function startScreen(){
  const goalsA = Object.keys(GOALS).filter(g=>g.startsWith("11.3")).length, goalsB = Object.keys(GOALS).length-goalsA;
  $(`<div class="card"><h1>Математика 11 · 2-тоқсан</h1>
+ <p><a href="mentor.html" style="font-weight:600">📌 Ментор тапсырмалары: тексеру және жаттығу (жауабы, кеңес, шешімі) →</a></p>
  <p class="mut">Диагностикалық тренажёр · ${Q.length} есеп · ~30 минут · тоқсанның барлық ${Object.keys(GOALS).length} мақсаты</p>
  <ul>
   <li><b>${SEC.A}</b>: ${goalsA} мақсат (көпжақтар, айналу денелері, бет аудандары)</li>
